@@ -2,13 +2,13 @@
 
 ## 1. Introduction
 
-Information retrieval (IR) systems rely on ranking algorithms to sift through vast amounts of data and return the most relevant results to user queries. Two foundational algorithms in this domain are **TF-IDF (Term Frequency-Inverse Document Frequency)** and **BM25 (Best Match 25)**. Both are widely used for text-based search and ranking, but they differ in their approach, effectiveness, and suitability for various applications. This article explores their origins, mechanisms, and a comparative analysis to highlight their strengths and ideal use cases.
+Information retrieval (IR) systems rely on ranking algorithms to sift through vast amounts of data and return the most relevant results to user queries. Two foundational algorithms in this domain are **TF-IDF (Term Frequency-Inverse Document Frequency)** and **BM25 (Best Match 25)**. Both are widely used for text-based search and ranking, but they differ in their approach, effectiveness, and suitability for various applications. Understanding their mechanisms and trade-offs is essential for selecting the right tool for your IR needs.
 
 ## 2. TF-IDF: Term Frequency-Inverse Document Frequency
 
 ### Origin
 
-~~TF-IDF was introduced in the 1970s as part of the vector space model for information retrieval.~~ TF-IDF emerged in the **1970s** as a refinement of early information retrieval techniques, building on the work of researchers like **Karen Spärck Jones**, who introduced the concept of **inverse document frequency (IDF)** to address the limitations of simple term frequency. Her 1972 paper demonstrated that terms appearing in fewer documents are more informative for distinguishing relevance. This idea was integrated into the **vector space model**, a framework developed by **Gerard Salton** and others at Cornell, which represented documents as vectors in a term space, weighted by TF-IDF. The result was a powerful, scalable method for ranking documents by relevance, balancing term importance within a document (TF) and across the corpus (IDF), which became a standard in search engines and text analysis. The algorithm gained prominence due to its simplicity and effectiveness in early search engines and text classification taskss.
+TF-IDF emerged in the **1970s** as a refinement of early information retrieval techniques, building on the work of researchers like [Karen Spärck Jones](https://en.wikipedia.org/wiki/Karen_Sp%C3%A4rck_Jones), who introduced the concept of **inverse document frequency (IDF)** to address the limitations of simple term frequency **(TF)**. Her 1972 paper demonstrated that terms appearing in fewer documents are more informative for distinguishing relevance. This idea was integrated into the **vector space model**, a framework developed by [Gerard Salton](https://en.wikipedia.org/wiki/Gerard_Salton) and others at Cornell, which represented documents as vectors in a term space, weighted by TF-IDF. The result was a powerful, scalable method for ranking documents by relevance, balancing term importance within a document (TF) and across the corpus (IDF), which became a standard in search engines and text analysis. The algorithm gained prominence due to its simplicity and effectiveness in early search engines and text classification taskss.
 
 ### Usage
 
@@ -31,9 +31,9 @@ The final TF-IDF score for a term in a document is the product of its TF and IDF
 
 ### Origin
 
-~~BM25 is an evolution of the probabilistic retrieval model, introduced by Stephen Robertson and others in the 1990s. It was designed to improve upon TF-IDF by incorporating term frequency saturation and document length normalization, making it more robust for varied document lengths and term distributions.~~
+BM25 (a.k.a. [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) is an evolution of the probabilistic retrieval model, introduced in the 1990s by [Stephen Robertson](https://en.wikipedia.org/wiki/Stephen_Robertson_(computer_scientist)), a pioneering researcher in information retrieval, along with his colleagues **Karen Spärck Jones** and **Hugo Zaragoza** at the University of Cambridge. Their work built on earlier probabilistic models to address the limitations of TF-IDF. 
 
-BM25 is an evolution of the probabilistic retrieval model, introduced in the 1990s by **Stephen Robertson**, a pioneering researcher in information retrieval, along with his colleagues **Karen Sparck Jones** and **Hugo Zaragoza** at the University of Cambridge. Their work built on earlier probabilistic models to address the limitations of TF-IDF. BM25 improved upon these models by incorporating **term frequency saturation** and **document length normalization**, making it more robust for handling documents of varied lengths and term distributions.
+BM25 improved upon these models by incorporating **term frequency saturation** and **document length normalization**, making it more robust for handling documents of varied lengths and term distributions.
 
 ### Usage
 
@@ -81,15 +81,13 @@ Here’s a short list of open-source software and libraries that implement **TF-
 - **Elasticsearch** ([Java](https://www.elastic.co/elasticsearch/)): Open-source search and analytics engine, uses BM25 as the default similarity algorithm.
 - **Anserini** ([Java](https://github.com/castorini/Anserini)): Toolkit for reproducible information retrieval research, includes BM25.
 
-Great question! **Vector databases** and **sentence transformers** (like those from the `sentence-transformers` library) are not so much *challenging* TF-IDF and BM25 as they are **complementary technologies** that address different aspects of information retrieval and search. Here’s how they relate:
-
 ---
 
 ## **6. Sentence Tranformers' Complementary Role**
 
-One might think the popular technology like **Vector databases** and **sentence transformers** (like those from the `sentence-transformers` library) are challenging older  **TF-IDF and BM2** methods.  Actually, they're not so much challenging them as they are **complementary technologies** that address different aspects of information retrieval and search. Here’s how they relate:
+One might think the popular technology like **Vector databases** and **sentence transformers** (like those from the `sentence-transformers` library) are challenging older **TF-IDF and BM2** methods.  Actually, they're not so much challenging them as they are **complementary technologies** that address different aspects of information retrieval and search. Here’s how they relate:
 
-- **TF-IDF/BM25** excel at **lexical matching**—finding documents that share the same keywords as the query. They are fast, interpretable, and work well for exact or near-exact term matches.
+- **TF-IDF/BM25** excel at **lexical matching**, i.e. finding documents that share the same keywords as the query. They are fast, interpretable, and work well for exact or near-exact term matches.
 - **Sentence Transformers** (e.g., SBERT, all-MiniLM-L6-v2) generate **dense vector embeddings** that capture semantic meaning, enabling **semantic search**. This allows retrieval of documents that are conceptually similar but may not share exact keywords.
 - **Vector Databases** (e.g., FAISS, Milvus, Weaviate, Pinecone) store and efficiently search these embeddings, enabling scalable semantic search.
 
@@ -107,15 +105,15 @@ One might think the popular technology like **Vector databases** and **sentence 
   - Handling synonyms, paraphrases, or multilingual content.
   - Applications like chatbots, recommendation systems, or knowledge graphs where context matters.
 
-### **3. Hybrid Approaches**
+### 3. Hybrid Approaches
 
 Many modern systems **combine both**:
 
 - Use **BM25/TF-IDF** for a first-pass candidate retrieval (fast and broad).
 - Use **sentence transformers** to re-rank the top candidates by semantic relevance (slow but precise).
-- Example: Elasticsearch’s [Learned Sparse Encoder](https://www.elastic.co/blog/introducing-elastic-learned-sparse-encoder) or hybrid search in Weaviate/Pinecone.
+- Example: **Hybrid search** in Elasticsearch, Weaviate/Pinecone.
 
-### **4. Challenges to Traditional Algorithms?**
+### 4. Challenges to Traditional Algorithms?
 
 - **Not a direct replacement**: TF-IDF/BM25 are still widely used for their speed and simplicity, especially in keyword-heavy domains (e.g., legal, technical documentation).
 - **Evolving expectations**: Users increasingly expect semantic understanding (e.g., voice assistants, AI chatbots), where transformers excel. This shifts the focus but doesn’t obsolete lexical methods.
@@ -141,7 +139,7 @@ Vector databases and sentence transformers are **expanding the toolkit** rather 
 
 ## 6. Conclusion
 
-Both TF-IDF and BM25 have shaped the field of information retrieval, each offering unique advantages. While TF-IDF remains a staple for its simplicity, BM25’s adaptability and robustness make it the go-to choice for modern search applications. Understanding their mechanisms and trade-offs is essential for selecting the right tool for your IR needs.
+Both TF-IDF and BM25 have shaped the field of information retrieval, each offering unique advantages. While TF-IDF remains a staple for its simplicity, BM25’s adaptability and robustness make it the go-to choice for modern search applications. 
 
 As search technology evolves, these algorithms continue to influence new developments, ensuring their relevance in the age of big data and AI-driven search.
 
