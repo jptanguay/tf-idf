@@ -1,6 +1,6 @@
 ### **In-Depth Explanation of BM25 (Best Match 25)**
 
-BM25 is a **probabilistic retrieval function** derived from the **Binary Independence Model** and the **Robertson-Sparck Jones (RSJ) model**. It is widely regarded as one of the most effective and robust ranking functions for information retrieval, especially in modern search engines like Elasticsearch and Apache Lucene.
+BM25 is a **probabilistic retrieval function** derived from the **Binary Independence Model** and the **Robertson-Spärck Jones (RSJ) model**. It is widely regarded as one of the most effective and robust ranking functions for information retrieval, especially in modern search engines like Elasticsearch and Apache Lucene.
 
 ---
 
@@ -44,8 +44,8 @@ $$
 
 ## **3. Key Parameters**
 
-- **k1​**: Higher values reduce the effect of term frequency saturation.
-- **b**: Controls how much document length affects the score. b=0 ignores length, b=1 fully normalizes.
+- **$k1$​**: Higher values reduce the effect of term frequency saturation.
+- **$b$**: Controls how much document length affects the score. $b=0$ ignores length, $b=1$ fully normalizes.
 
 ---
 
@@ -89,6 +89,8 @@ Let’s use the `rank_bm25` library to compute BM25 scores for our corpus:
 ### **Output**
 
 ```python
+
+
 from rank_bm25 import BM25Okapi
 import numpy as np
 
@@ -105,9 +107,22 @@ tokenized_corpus = [doc.split(" ") for doc in corpus]
 # Initialize BM25
 bm25 = BM25Okapi(tokenized_corpus)
 
+
+# 2. Fix the IDF dictionary
+# rank_bm25-0.2.2 does not use the +1 smoothing
+#       and returns negative scores in get_scores()
+# We take the existing negative IDFs and apply the '+ 1' smoothing
+for word in bm25.idf:
+    # Reverse the log to get the original ratio, add 1, and re-log
+    bm25.idf[word] = np.log(np.exp(bm25.idf[word]) + 1)
+
+
 # Query
 query = "cat dog"
+#query = "friends"
 tokenized_query = query.split(" ")
+print("query: ", tokenized_query, "\n")
+
 
 # Compute BM25 scores
 scores = bm25.get_scores(tokenized_query)
@@ -115,17 +130,22 @@ scores = bm25.get_scores(tokenized_query)
 # Print scores
 for i, score in enumerate(scores):
     print(f"Document {i+1}: {corpus[i]}")
-    print(f"  BM25 Score: {score:.4f}\n") 
+  
+
+print(f"  BM25 Score: {score:.4f}\n")
+
+
+
 ```
 
 Document 1: The cat sat on the mat
-  BM25 Score: 0.8032
+  BM25 Score: 0.6714
 
 Document 2: The dog sat on the log
-  BM25 Score: 0.8032
+  BM25 Score: 0.6714
 
 Document 3: The cat and the dog are friends
-  BM25 Score: 1.6064
+  BM25 Score: 1.2516
 
 ---
 

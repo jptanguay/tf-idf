@@ -25,13 +25,13 @@ The intuition is:
 TF quantifies the frequency of a term t in a document d. Common formulations include:
 
 - **Raw Count**:  
-  TF(t,d)=Number of times term t appears in d
+  $TF(t,d)=Number of times term t appears in d$
 
 - **Normalized TF** (to prevent bias toward longer documents):  
-  TF(t,d)=Total number of terms in dNumber of times t appears in d​
+  $TF(t,d)=\frac{Number of times t appears in d​} {Total number of terms in d}$
 
 - **Logarithmic Scaling** (to dampen the effect of very frequent terms):  
-  TF(t,d)=1+log(Number of times t appears in d)
+  $TF(t,d)=1+log(Number of times t appears in d)$
 
 ---
 
@@ -76,19 +76,19 @@ Suppose we have a corpus with 3 documents:
 - **Doc2**: "The dog sat on the log"
 - **Doc3**: "The cat and the dog are friends"
 
-### **Step 1: Compute TF for "cat" in Doc1**
+#### **Step 1: Compute TF for "cat" in Doc1**
 
-- Raw count: TF(cat,Doc1)=1
-- Normalized: TF(cat,Doc1)=61​≈0.167
+- Raw count: $TF(cat,Doc1)=1$
+- Normalized: $TF(cat,Doc1)=61​≈0.167$
 
-### **Step 2: Compute IDF for "cat"**
+#### **Step 2: Compute IDF for "cat"**
 
-- DF(cat)=2 (appears in Doc1 and Doc3)
-- IDF(cat)=log(23​)≈0.176
+- $IDF(cat)=2 (appears in Doc1 and Doc3)$
+- $IDF(cat)=log(23​)≈0.176$
 
-### **Step 3: Compute TF-IDF for "cat" in Doc1**
+#### **Step 3: Compute TF-IDF for "cat" in Doc1**
 
-TF-IDF(cat,Doc1)=0.167×0.176≈0.029
+$TF-IDF(cat,Doc1)=0.167×0.176≈0.029$
 
 ---
 
@@ -148,4 +148,4 @@ for i, doc in enumerate(documents):
 
 TF-IDF is a **simple yet powerful** method for transforming text into numerical vectors that reflect term importance. While it lacks semantic understanding, its efficiency and interpretability make it a staple in traditional IR systems. Modern approaches (e.g., BERT) often build on or complement TF-IDF for improved performance.
 
-
+---
